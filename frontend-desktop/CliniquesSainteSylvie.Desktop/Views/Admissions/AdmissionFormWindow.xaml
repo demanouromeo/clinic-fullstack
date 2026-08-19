@@ -1,0 +1,51 @@
+<Window x:Class="CliniquesSainteSylvie.Desktop.Views.Admissions.AdmissionFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:controls="clr-namespace:CliniquesSainteSylvie.Desktop.Controls"
+        mc:Ignorable="d"
+        Title="Nouvelle admission" Height="560" Width="480" MinWidth="420"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="{StaticResource PageBackgroundBrush}" FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Nouvelle admission" Style="{StaticResource PageTitleStyle}" FontSize="17" Margin="0,0,0,16" />
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Patient" Style="{StaticResource FieldLabelStyle}" />
+            <controls:PatientPickerControl SelectedPatientId="{Binding PatientId}" Margin="0,0,0,10" />
+
+            <TextBlock Text="Lit" Style="{StaticResource FieldLabelStyle}" />
+            <ComboBox ItemsSource="{Binding AvailableBeds}" DisplayMemberPath="DisplayLabel" SelectedValuePath="Id"
+                      SelectedValue="{Binding BedId}" Margin="0,0,0,10" />
+
+            <TextBlock Text="Médecin admettant" Style="{StaticResource FieldLabelStyle}" />
+            <ComboBox ItemsSource="{Binding Doctors}" DisplayMemberPath="Name" SelectedValuePath="Id"
+                      SelectedValue="{Binding AdmittingDoctorId}" Margin="0,0,0,10" />
+
+            <TextBlock Text="Motif" Style="{StaticResource FieldLabelStyle}" />
+            <TextBox Text="{Binding Reason, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+
+            <TextBlock Text="Diagnostic" Style="{StaticResource FieldLabelStyle}" />
+            <TextBox Text="{Binding Diagnosis, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" Height="70" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="{StaticResource ErrorBackgroundBrush}" CornerRadius="6" Padding="10,8" Margin="0,12,0,0"
+                Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsedConverter}}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" FontSize="12" TextWrapping="Wrap" />
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Annuler" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CancelCommand}" Margin="0,0,8,0" />
+            <Button Content="Enregistrer" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,92 @@
+<Window x:Class="CliniquesSainteSylvie.Desktop.Views.Wards.BedsManagementWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="{Binding WardName, StringFormat='Lits — {0}'}" Height="520" Width="440" MinWidth="400"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBackgroundBrush}" FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="{Binding WardName, StringFormat='Lits — {0}'}" Style="{StaticResource PageTitleStyle}" FontSize="17" Margin="0,0,0,16" />
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Beds}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Padding="0,8">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="160" />
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="{Binding Code}" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"
+                                           Foreground="{StaticResource BodyTextBrush}" />
+
+                                <ComboBox Grid.Column="1" SelectedValuePath="Tag" SelectedValue="{Binding Status}"
+                                          Visibility="{Binding DataContext.CanManage, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVisibilityConverter}}">
+                                    <ComboBoxItem Content="Disponible" Tag="available" />
+                                    <ComboBoxItem Content="Occupé" Tag="occupied" />
+                                    <ComboBoxItem Content="Maintenance" Tag="maintenance" />
+                                    <ComboBoxItem Content="Hors service" Tag="out_of_service" />
+                                </ComboBox>
+
+                                <Border Grid.Column="1" HorizontalAlignment="Left" VerticalAlignment="Center"
+                                        Visibility="{Binding DataContext.CanManage, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource InvertedBoolToVisibilityConverter}}">
+                                    <Border.Style>
+                                        <Style TargetType="Border" BasedOn="{StaticResource BadgeStyle}">
+                                            <Setter Property="Background" Value="{StaticResource GreenBadgeBgBrush}" />
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Status}" Value="occupied">
+                                                    <Setter Property="Background" Value="{StaticResource MagentaBadgeBgBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="maintenance">
+                                                    <Setter Property="Background" Value="{StaticResource YellowBadgeBgBrush}" />
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding Status}" Value="out_of_service">
+                                                    <Setter Property="Background" Value="{StaticResource GrayBadgeBgBrush}" />
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Border.Style>
+                                    <TextBlock Text="{Binding Status, Converter={StaticResource BedStatusLabelConverter}}" FontSize="11" FontWeight="SemiBold" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <Border Grid.Row="2" Background="{StaticResource ErrorBackgroundBrush}" CornerRadius="6" Padding="10,8" Margin="0,10,0,0"
+                Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsedConverter}}">
+            <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" FontSize="12" TextWrapping="Wrap" />
+        </Border>
+
+        <Grid Grid.Row="3" Margin="0,14,0,0" Visibility="{Binding CanManage, Converter={StaticResource BoolToVisibilityConverter}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <StackPanel Grid.Column="0">
+                <TextBlock Text="Code du lit" Style="{StaticResource FieldLabelStyle}" />
+                <TextBox Text="{Binding NewBedCode, UpdateSourceTrigger=PropertyChanged}" />
+            </StackPanel>
+            <Button Grid.Column="2" Content="Nouveau lit" Style="{StaticResource PrimaryButtonStyle}" VerticalAlignment="Bottom"
+                    Command="{Binding AddBedCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+        </Grid>
+
+        <StackPanel Grid.Row="4" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Fermer" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CloseCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

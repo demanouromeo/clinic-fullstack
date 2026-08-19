@@ -1,0 +1,141 @@
+<Window x:Class="CliniquesSainteSylvie.Desktop.Views.Billing.InvoiceDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:behaviors="clr-namespace:CliniquesSainteSylvie.Desktop.Behaviors"
+        mc:Ignorable="d"
+        Title="{Binding Invoice.InvoiceNumber}" Height="720" Width="560"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBackgroundBrush}" FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,4">
+                            <StackPanel HorizontalAlignment="Left">
+                                <TextBlock Text="{Binding Invoice.InvoiceNumber}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource BodyTextBrush}" />
+                                <TextBlock Text="{Binding Invoice.Patient.FullName}" Foreground="{StaticResource MutedTextBrush}" FontSize="13" />
+                            </StackPanel>
+                            <Button Content="Télécharger le PDF" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right"
+                                    Padding="10,6" Command="{Binding DownloadPdfCommand}" />
+                        </Grid>
+
+                        <ItemsControl ItemsSource="{Binding Invoice.Items}" Margin="0,10,0,10">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Padding="0,5">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="2*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="*" />
+                                            </Grid.ColumnDefinitions>
+                                            <TextBlock Grid.Column="0" Text="{Binding Description}" FontSize="13" />
+                                            <TextBlock Grid.Column="1" Text="{Binding Quantity}" FontSize="13" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="2" Text="{Binding UnitPrice, Converter={StaticResource FcfaConverter}}" FontSize="13" HorizontalAlignment="Right" />
+                                            <TextBlock Grid.Column="3" Text="{Binding Total, Converter={StaticResource FcfaConverter}}" FontSize="13" HorizontalAlignment="Right" FontWeight="SemiBold" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+
+                        <StackPanel>
+                            <Grid Margin="0,2,0,0">
+                                <TextBlock Text="Sous-total" HorizontalAlignment="Left" FontSize="13" Foreground="{StaticResource MutedTextBrush}" />
+                                <TextBlock Text="{Binding Invoice.Subtotal, Converter={StaticResource FcfaConverter}}" HorizontalAlignment="Right" FontSize="13" />
+                            </Grid>
+                            <Grid Margin="0,2,0,0">
+                                <TextBlock Text="Remise" HorizontalAlignment="Left" FontSize="13" Foreground="{StaticResource MutedTextBrush}" />
+                                <TextBlock Text="{Binding Invoice.Discount, Converter={StaticResource FcfaConverter}}" HorizontalAlignment="Right" FontSize="13" />
+                            </Grid>
+                            <Grid Margin="0,2,0,0">
+                                <TextBlock Text="Total" FontWeight="Bold" HorizontalAlignment="Left" FontSize="13" />
+                                <TextBlock Text="{Binding Invoice.Total, Converter={StaticResource FcfaConverter}}" FontWeight="Bold" HorizontalAlignment="Right" FontSize="13" />
+                            </Grid>
+                            <Grid Margin="0,2,0,0">
+                                <TextBlock Text="Payé" HorizontalAlignment="Left" FontSize="13" Foreground="{StaticResource MutedTextBrush}" />
+                                <TextBlock Text="{Binding Invoice.AmountPaid, Converter={StaticResource FcfaConverter}}" HorizontalAlignment="Right" FontSize="13" />
+                            </Grid>
+                            <Grid Margin="0,2,0,0">
+                                <TextBlock Text="Solde dû" FontWeight="Bold" HorizontalAlignment="Left" FontSize="13" Foreground="{StaticResource BrandMagenta600Brush}" />
+                                <TextBlock Text="{Binding Invoice.BalanceDue, Converter={StaticResource FcfaConverter}}" FontWeight="Bold" HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource BrandMagenta600Brush}" />
+                            </Grid>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,0,12"
+                        Visibility="{Binding CanRecordPayment, Converter={StaticResource BoolToVisibilityConverter}}">
+                    <StackPanel>
+                        <TextBlock Text="Enregistrer un paiement" FontWeight="SemiBold" Margin="0,0,0,10" />
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" /><ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="*" /><ColumnDefinition Width="10" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Montant" Style="{StaticResource FieldLabelStyle}" />
+                                <TextBox Text="{Binding PaymentAmount, UpdateSourceTrigger=PropertyChanged}" behaviors:NumericInputBehavior.Mode="Integer" />
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Moyen de paiement" Style="{StaticResource FieldLabelStyle}" />
+                                <ComboBox SelectedValuePath="Tag" SelectedValue="{Binding PaymentMethod}">
+                                    <ComboBoxItem Content="Espèces" Tag="cash" />
+                                    <ComboBoxItem Content="MTN MoMo" Tag="mtn_momo" />
+                                    <ComboBoxItem Content="Orange Money" Tag="orange_money" />
+                                    <ComboBoxItem Content="Carte bancaire" Tag="bank_card" />
+                                    <ComboBoxItem Content="Assurance" Tag="insurance" />
+                                </ComboBox>
+                            </StackPanel>
+                            <Button Grid.Column="4" Content="Enregistrer" Style="{StaticResource PrimaryButtonStyle}" VerticalAlignment="Bottom"
+                                    Command="{Binding RecordPaymentCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBooleanConverter}}" />
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <Border CornerRadius="6" Padding="10,8" Margin="0,0,0,12"
+                        Background="{StaticResource ErrorBackgroundBrush}"
+                        Visibility="{Binding ErrorMessage, Converter={StaticResource NullToCollapsedConverter}}">
+                    <TextBlock Text="{Binding ErrorMessage}" Foreground="{StaticResource ErrorBrush}" FontSize="12" TextWrapping="Wrap" />
+                </Border>
+
+                <Border Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Historique des paiements" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding Invoice.Payments}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Padding="0,6">
+                                        <Grid>
+                                            <TextBlock FontSize="13" HorizontalAlignment="Left">
+                                                <Run Text="{Binding Amount, Converter={StaticResource FcfaConverter}, Mode=OneWay}" />
+                                                <Run Text=" — " />
+                                                <Run Text="{Binding Method, Mode=OneWay}" />
+                                            </TextBlock>
+                                            <TextBlock Text="{Binding PaidAt, Converter={StaticResource LocalizedDateTimeConverter}}"
+                                                       HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource MutedTextBrush}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Fermer" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CloseCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

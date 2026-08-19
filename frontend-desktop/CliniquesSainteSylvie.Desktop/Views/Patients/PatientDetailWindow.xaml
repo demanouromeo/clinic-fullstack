@@ -1,0 +1,125 @@
+<Window x:Class="CliniquesSainteSylvie.Desktop.Views.Patients.PatientDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        mc:Ignorable="d"
+        Title="{Binding Patient.FullName}" Height="680" Width="620"
+        WindowStartupLocation="CenterOwner"
+        Background="{StaticResource PageBackgroundBrush}" FontFamily="Segoe UI">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <Grid Margin="0,0,0,10">
+                            <TextBlock Text="{Binding Patient.FullName}" FontSize="16" FontWeight="Bold" Foreground="{StaticResource BodyTextBrush}" HorizontalAlignment="Left" />
+                            <TextBlock Text="{Binding Patient.PatientNumber}" Foreground="{StaticResource MutedTextBrush}" HorizontalAlignment="Right" />
+                        </Grid>
+                        <UniformGrid Columns="3">
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="SEXE" Style="{StaticResource StatLabelStyle}" />
+                                <TextBlock Text="{Binding Patient.Sex}" FontSize="13" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="DATE DE NAISSANCE" Style="{StaticResource StatLabelStyle}" />
+                                <TextBlock Text="{Binding Patient.DateOfBirth, Converter={StaticResource LocalizedDateConverter}}" FontSize="13" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="TÉLÉPHONE" Style="{StaticResource StatLabelStyle}" />
+                                <TextBlock Text="{Binding Patient.Phone}" FontSize="13" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="N° CSU" Style="{StaticResource StatLabelStyle}" />
+                                <TextBlock Text="{Binding Patient.CsuNumber}" FontSize="13" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="N° CNPS" Style="{StaticResource StatLabelStyle}" />
+                                <TextBlock Text="{Binding Patient.CnpsNumber}" FontSize="13" Margin="0,2,0,0" />
+                            </StackPanel>
+                            <StackPanel Margin="0,0,0,8">
+                                <TextBlock Text="CONTACT D'URGENCE" Style="{StaticResource StatLabelStyle}" />
+                                <TextBlock Text="{Binding Patient.EmergencyContactName}" FontSize="13" Margin="0,2,0,0" />
+                            </StackPanel>
+                        </UniformGrid>
+                        <StackPanel Visibility="{Binding Patient.Allergies, Converter={StaticResource NullToCollapsedConverter}}" Margin="0,6,0,0">
+                            <TextBlock Text="ALLERGIES" Style="{StaticResource StatLabelStyle}" />
+                            <TextBlock Text="{Binding Patient.Allergies}" FontSize="13" TextWrapping="Wrap" Margin="0,2,0,0" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Rendez-vous" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding Appointments}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Padding="0,6">
+                                        <Grid>
+                                            <TextBlock Text="{Binding Reason}" HorizontalAlignment="Left" FontSize="13" />
+                                            <TextBlock Text="{Binding ScheduledAt, Converter={StaticResource LocalizedDateTimeConverter}}"
+                                                       HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource MutedTextBrush}" />
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardStyle}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Consultations" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding Consultations}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Padding="0,6">
+                                        <StackPanel>
+                                            <Grid>
+                                                <TextBlock Text="{Binding Diagnosis}" FontWeight="SemiBold" HorizontalAlignment="Left" FontSize="13" />
+                                                <TextBlock Text="{Binding VisitDate, Converter={StaticResource LocalizedDateTimeConverter}}"
+                                                           HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource MutedTextBrush}" />
+                                            </Grid>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <Border Style="{StaticResource StatCardStyle}">
+                    <StackPanel>
+                        <TextBlock Text="Facturation" FontWeight="SemiBold" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding Invoices}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource BorderBrush}" Padding="0,6">
+                                        <Grid>
+                                            <TextBlock Text="{Binding InvoiceNumber}" FontWeight="SemiBold" Foreground="{StaticResource BrandGreen700Brush}" HorizontalAlignment="Left" FontSize="13" />
+                                            <TextBlock HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource MutedTextBrush}">
+                                                <Run Text="{Binding Total, Converter={StaticResource FcfaConverter}, Mode=OneWay}" />
+                                                <Run Text=" — " />
+                                                <Run Text="{Binding Status, Converter={StaticResource InvoiceStatusLabelConverter}, Mode=OneWay}" />
+                                            </TextBlock>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,16,0,0">
+            <Button Content="Fermer" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding CloseCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,95 @@
+<Application x:Class="CliniquesSainteSylvie.Desktop.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:conv="clr-namespace:CliniquesSainteSylvie.Desktop.Converters"
+             xmlns:vmAuth="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Auth"
+             xmlns:vmShell="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Shell"
+             xmlns:vmDashboard="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Dashboard"
+             xmlns:vmPatients="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Patients"
+             xmlns:vmAppointments="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Appointments"
+             xmlns:vmConsultations="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Consultations"
+             xmlns:vmServices="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Services"
+             xmlns:vmWards="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Wards"
+             xmlns:vmAdmissions="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Admissions"
+             xmlns:vmBilling="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Billing"
+             xmlns:vmUsers="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Users"
+             xmlns:vmProfile="clr-namespace:CliniquesSainteSylvie.Desktop.ViewModels.Profile"
+             xmlns:vAuth="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Auth"
+             xmlns:vShell="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Shell"
+             xmlns:vDashboard="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Dashboard"
+             xmlns:vPatients="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Patients"
+             xmlns:vAppointments="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Appointments"
+             xmlns:vConsultations="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Consultations"
+             xmlns:vServices="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Services"
+             xmlns:vWards="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Wards"
+             xmlns:vAdmissions="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Admissions"
+             xmlns:vBilling="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Billing"
+             xmlns:vUsers="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Users"
+             xmlns:vProfile="clr-namespace:CliniquesSainteSylvie.Desktop.Views.Profile">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Brushes.xaml" />
+                <ResourceDictionary Source="Resources/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <conv:NullToCollapsedConverter x:Key="NullToCollapsedConverter" />
+            <conv:InverseBooleanConverter x:Key="InverseBooleanConverter" />
+            <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter" />
+            <conv:FcfaConverter x:Key="FcfaConverter" />
+            <conv:LocalizedDateConverter x:Key="LocalizedDateConverter" />
+            <conv:LocalizedDateTimeConverter x:Key="LocalizedDateTimeConverter" />
+            <conv:AppointmentStatusLabelConverter x:Key="AppointmentStatusLabelConverter" />
+            <conv:InvoiceStatusLabelConverter x:Key="InvoiceStatusLabelConverter" />
+            <conv:AdmissionStatusLabelConverter x:Key="AdmissionStatusLabelConverter" />
+            <conv:BedStatusLabelConverter x:Key="BedStatusLabelConverter" />
+            <conv:BoolToOuiNonConverter x:Key="BoolToOuiNonConverter" />
+            <conv:RolesJoinConverter x:Key="RolesJoinConverter" />
+            <conv:NotSelfVisibilityConverter x:Key="NotSelfVisibilityConverter" />
+            <conv:InvertedBoolToVisibilityConverter x:Key="InvertedBoolToVisibilityConverter" />
+
+            <!-- Implicit ViewModel -> View mapping: ContentControl.Content picks the matching
+                 template automatically from the bound object's runtime type. This is the whole
+                 navigation mechanism — INavigationService just swaps which ViewModel instance
+                 is set as Content, no manual View instantiation anywhere. Create/edit/detail
+                 ViewModels don't need an entry here — IDialogService pairs them with a Window
+                 directly instead (see App.xaml.cs's RegisterDialogWindows). -->
+            <DataTemplate DataType="{x:Type vmAuth:LoginViewModel}">
+                <vAuth:LoginView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmShell:ShellViewModel}">
+                <vShell:ShellView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmDashboard:DashboardViewModel}">
+                <vDashboard:DashboardView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmPatients:PatientsViewModel}">
+                <vPatients:PatientsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmAppointments:AppointmentsViewModel}">
+                <vAppointments:AppointmentsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmConsultations:ConsultationsViewModel}">
+                <vConsultations:ConsultationsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmServices:ServicesViewModel}">
+                <vServices:ServicesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmWards:WardsViewModel}">
+                <vWards:WardsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmAdmissions:AdmissionsViewModel}">
+                <vAdmissions:AdmissionsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmBilling:InvoicesViewModel}">
+                <vBilling:InvoicesView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmUsers:UsersViewModel}">
+                <vUsers:UsersView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vmProfile:ProfileViewModel}">
+                <vProfile:ProfileView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
