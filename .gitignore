@@ -71,6 +71,7 @@ yarn-error.log*
 
 illustration/
 frontend/
+.deploy/
 AUDIT.md
 CLAUDE.md
 DEPLOYMENT.md
